@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cito Oefenen Groep 8</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; margin:0; padding:0; background:#f7f9fc; color:#333; }
+    header { background: linear-gradient(135deg,#42a5f5,#1e88e5); color:white; padding:40px 20px; text-align:center; box-shadow:0 3px 8px rgba(0,0,0,0.2); }
+    header h1 { font-size:2.4rem; margin:0; }
+
+    nav { background:white; padding:15px; display:flex; justify-content:flex-end; box-shadow:0 2px 6px rgba(0,0,0,0.1); position:sticky; top:0; z-index:10; }
+    select { padding:10px; border-radius:8px; border:1px solid #ccc; font-size:1rem; }
+
+    .login-btn { position:fixed; bottom:20px; left:20px; background:#1e88e5; color:white; padding:12px 18px; border-radius:12px; cursor:pointer; font-weight:600; box-shadow:0 4px 8px rgba(0,0,0,0.2); }
+
+    .content { padding:30px; max-width:900px; margin:auto; }
+
+    h2 { font-size:2rem; margin-bottom:15px; }
+    h3 { margin-top:25px; font-size:1.4rem; }
+
+    .card { background:white; border:1px solid #ddd; padding:18px; margin:12px 0; border-radius:12px; cursor:pointer; font-size:1.1rem; font-weight:500; transition:0.2s; box-shadow:0 2px 4px rgba(0,0,0,0.05); }
+    .card:hover { transform:scale(1.02); box-shadow:0 4px 12px rgba(0,0,0,0.15); }
+
+    button { padding:10px 16px; border:none; background:#1e88e5; color:white; border-radius:10px; cursor:pointer; font-size:1rem; font-weight:600; box-shadow:0 3px 6px rgba(0,0,0,0.2); }
+
+    input[type="file"], input[type="text"] { padding:10px; width:100%; border-radius:8px; border:1px solid #ccc; margin:8px 0; }
+
+    footer { background:#1e88e5; color:white; padding:20px; text-align:center; margin-top:40px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Cito Oefenen Groep 8</h1>
+</header>
+
+<nav>
+  <select id="vakSelector" onchange="openVak()">
+    <option value="">Kies een vak...</option>
+    <option value="spelling">Spelling</option>
+    <option value="rekenen">Rekenen</option>
+    <option value="werkwoordspelling">Werkwoordspelling</option>
+    <option value="begrijpend">Begrijpend Lezen</option>
+    <option value="woordenschat">Woordenschat</option>
+  </select>
+</nav>
+
+<div class="login-btn" onclick="openLogin()">Inloggen</div>
+
+<div class="content" id="homepage">
+  <h2>Welkom!</h2>
+  <p>Kies een vak hierboven om te beginnen.</p>
+  <img src="https://placehold.co/900x300?text=Kinderen+maken+een+toets" style="width:100%; border-radius:10px;">
+</div>
+
+<div class="content hidden" id="vakContainer"></div>
+<div class="content hidden" id="uploadPanel">
+  <h2>Bestand uploaden</h2>
+  <input type="file"><br>
+  <label>Vak:</label><br>
+  <select>
+    <option>Spelling</option>
+    <option>Rekenen</option>
+    <option>Werkwoordspelling</option>
+    <option>Begrijpend Lezen</option>
+    <option>Woordenschat</option>
+  </select><br>
+  <label>Type:</label><br>
+  <select>
+    <option>Toets</option>
+    <option>Thema</option>
+  </select><br>
+  <label>Thema (alleen bij thema):</label><br>
+  <input type="text" placeholder="bijv. Tremawoorden"><br><br>
+  <button>Uploaden</button>
+</div>
+
+<script>
+function openVak() {
+  const vak = document.getElementById("vakSelector").value;
+  const container = document.getElementById("vakContainer");
+  const home = document.getElementById("homepage");
+  home.classList.add("hidden");
+  container.classList.remove("hidden");
+
+  let themaHTML = "";
+
+  const themaSpelling = ["Tremawoorden","lollywoorden","garagewoorden","routewoorden","cadeauwoorden","caféwoorden","theewoorden","chefwoorden","taxiwoorden","tropisch-woorden","colawoorden","politiewoorden","komma-s-woorden","centwoorden","verkleinwoorden","eeur-ieuw-woorden","plankwoorden","zingwoorden","luchtwoorden"];
+  const themaRekenen = ["Hoofdrekenen","breuken en procenten","verhoudingstabellen","patronen","verhaaltjessommen","oppervlakte","maten omrekenen","klokkijken","geld","grafieken"];
+
+  let themaList = [];
+  if(vak==="spelling") themaList = themaSpelling;
+  if(vak==="rekenen") themaList = themaRekenen;
+  if(vak==="werkwoordspelling") themaList = ["Theorie"];
+
+  if(["begrijpend","woordenschat"].includes(vak)) {
+    container.innerHTML = `<h2>${vak}</h2><div class='card'>Toets maken</div>`;
+    return;
+  }
+
+  themaHTML = themaList.map(t => `<div class='card'>${t}</div>`).join("");
+
+  container.innerHTML = `
+    <h2>${vak}</h2>
+    <div class='card'>Toets maken</div>
+    <h3>Thema's</h3>
+    ${themaHTML}
+  `;
+}
+
+function openLogin() {
+  const code = prompt("Voer code in:");
+  if(code === "15032010661176200642323542") {
+    document.getElementById("homepage").classList.add("hidden");
+    document.getElementById("vakContainer").classList.add("hidden");
+    document.getElementById("uploadPanel").classList.remove("hidden");
+  } else {
+    alert("Code onjuist");
+  }
+}
+</script>
+
+<footer>
+  <p>© 2025 Cito Oefenen Groep 8</p>
+</footer>
+
+</body>
+</html>
